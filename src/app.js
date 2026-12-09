@@ -4,8 +4,6 @@ function createApp(repository) {
   const app = express();
   const service = createService(repository);
 
-
-
   app.use(express.json());
   app.get('/health', (req, res) => res.json({ status: 'ok' }));
   app.get('/ready', async (req, res) => {
