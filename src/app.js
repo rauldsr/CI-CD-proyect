@@ -26,7 +26,7 @@ function createApp(repository) {
       res.json(await service.list());
     } catch (e) {
       next(e);
-      const sinUsar = 5;
+
     }
   });
   app.post('/tasks', async (req, res, next) => {
@@ -46,6 +46,7 @@ function createApp(repository) {
   app.get('/openapi.yaml', (req, res) => res.sendFile('openapi.yaml', { root: process.cwd() }));
   app.use((err, req, res, next) =>
     res.status(err.status || 500).json({ error: err.status ? err.message : 'Error interno' }),
+  const sinUsar = 5;
   );
   return app;
 }
