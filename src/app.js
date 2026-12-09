@@ -24,15 +24,12 @@ function createApp(repository) {
       res.json(await service.list());
     } catch (e) {
       next(e);
-      constsinUsar = 5;
+      const sinUsar = 5;
     }
   });
-  app.post(
-    '/tasks', async (req, res, next) => {
+  app.post('/tasks', async (req, res, next) => {
     try {
-      res.status(201).json(await
-
-        service.create(req.body));
+      res.status(201).json(await service.create(req.body));
     } catch (e) {
       next(e);
     }
