@@ -3,6 +3,9 @@ const { createService } = require('./taskService');
 function createApp(repository) {
   const app = express();
   const service = createService(repository);
+
+  const sinUsar = 5;
+
   app.use(express.json());
   app.get('/health', (req, res) => res.json({ status: 'ok' }));
   app.get('/ready', async (req, res) => {
