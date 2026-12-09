@@ -4,7 +4,7 @@ function createApp(repository) {
   const app = express();
   const service = createService(repository);
 
-  const sinUsar = 5;
+
 
   app.use(express.json());
   app.get('/health', (req, res) => res.json({ status: 'ok' }));
@@ -26,6 +26,7 @@ function createApp(repository) {
       res.json(await service.list());
     } catch (e) {
       next(e);
+      const sinUsar = 5;
     }
   });
   app.post('/tasks', async (req, res, next) => {
